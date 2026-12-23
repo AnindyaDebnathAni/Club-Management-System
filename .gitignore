@@ -1,0 +1,10 @@
+# Local credentials & runtime uploads
+config/db.local.php
+F5(Post Event Reports)/uploads/*
+!F5(Post Event Reports)/uploads/.htaccess
+!F5(Post Event Reports)/uploads/index.php
+F8(Expense & Receipt Tracking)/receipts/*
+!F8(Expense & Receipt Tracking)/receipts/.htaccess
+!F8(Expense & Receipt Tracking)/receipts/index.php
+backups/
+*.sql.bak
