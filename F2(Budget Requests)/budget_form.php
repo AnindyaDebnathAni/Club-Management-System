@@ -12,16 +12,21 @@ $budgetId = isset($_GET['budget_id']) ? (int) $_GET['budget_id'] : 0;
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Budget Request Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/portal.css">
   <style>
-    .budget-wrap { max-width: 900px; margin: 24px auto; font-family: system-ui, sans-serif; }
-    .event-box, .notice { padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 16px; background: #f8fafc; }
-    .notice.error { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
-    .notice.ok { border-color: #16a34a; background: #f0fdf4; color: #166534; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
-    input, textarea, select { width: 100%; box-sizing: border-box; padding: 6px 8px; }
+    .budget-wrap { max-width: 1120px; margin: 26px auto; padding: 0 24px 48px; }
+    .event-box, .notice { padding: 14px 18px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 16px; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+    .notice.error { border-color: #fecdd3; background: #fff1f2; color: #9f1239; }
+    .notice.ok { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+    #budgetForm { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+    #budgetForm table { border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; margin-top: 10px; }
     .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-    .total-row { font-weight: 700; margin-top: 12px; font-size: 1.05rem; }
+    .actions button { padding: 8.5px 15px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; font-weight: 600; font-size: 0.86rem; cursor: pointer; font-family: inherit; }
+    .actions button[type="submit"], .actions button.primary { background: linear-gradient(180deg, #5b54f0 0%, #4f46e5 100%); border-color: #4338ca; color: #fff; }
+    .total-row { font-weight: 700; margin-top: 14px; font-size: 1.05rem; color: #0f172a; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>

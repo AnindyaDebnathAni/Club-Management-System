@@ -124,19 +124,21 @@ function render_nav(string $active = ''): void
     }
     $roleLabel = $user['role'] === 'oca' ? 'OCA Staff' : 'Club Member';
     ?>
-    <nav style="background:#243b64;color:#fff;padding:12px 20px;margin-bottom:20px;border-radius:6px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin-left:auto;margin-right:auto;box-sizing:border-box;">
-        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-            <strong style="margin-right:8px;">Club Portal (F1)</strong>
-            <a href="event_proposal.php" style="color:#fff;text-decoration:none;padding:6px 12px;border-radius:4px;<?php echo $active === 'proposal' ? 'background:rgba(255,255,255,0.22);font-weight:bold;' : ''; ?>">Event Proposals</a>
-            <a href="event_calendar.php" style="color:#fff;text-decoration:none;padding:6px 12px;border-radius:4px;<?php echo $active === 'calendar' ? 'background:rgba(255,255,255,0.22);font-weight:bold;' : ''; ?>">Event Calendar</a>
-            <?php if ($user['role'] === 'oca'): ?>
-                <a href="oca_dashboard.php" style="color:#fff;text-decoration:none;padding:6px 12px;border-radius:4px;<?php echo $active === 'oca' ? 'background:rgba(255,255,255,0.22);font-weight:bold;' : ''; ?>">OCA Dashboard</a>
-            <?php endif; ?>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="nav-links">
+          <a href="../index.php" class="brand"><span class="brand-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Event Proposals</span></a>
+          <a href="../index.php" class="nav-home-link">&larr; Portal Home</a>
+          <a href="event_proposal.php" class="<?php echo $active === 'proposal' ? 'active' : ''; ?>">Event Proposals</a>
+          <?php if ($user['role'] === 'oca'): ?>
+            <a href="oca_dashboard.php" class="<?php echo $active === 'oca' ? 'active' : ''; ?>">OCA Dashboard</a>
+          <?php endif; ?>
         </div>
-        <div style="font-size:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <span><?php echo htmlspecialchars($user['full_name']); ?> (<?php echo htmlspecialchars($user['club_name']); ?> — <?php echo htmlspecialchars($roleLabel); ?>)</span>
-            <a href="logout.php" style="color:#243b64;background:#fff;padding:5px 11px;border-radius:4px;text-decoration:none;font-weight:bold;">Logout</a>
+        <div class="user-bar">
+          <span class="user-pill"><?php echo htmlspecialchars($user['full_name']); ?> (<?php echo htmlspecialchars($user['club_name']); ?> &mdash; <?php echo htmlspecialchars($roleLabel); ?>)</span>
+          <a href="logout.php" class="btn-logout">Logout</a>
         </div>
-    </nav>
+      </div>
+    </header>
     <?php
 }

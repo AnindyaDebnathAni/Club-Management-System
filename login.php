@@ -58,33 +58,77 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 portal_render_header('Unified Portal Login');
 ?>
-<div class="card login-card">
-  <h1>University Club Management Portal</h1>
-  <p class="muted">Single sign-on for Event Proposals, Calendar, Budget Requests, Post-Event Reports, Resource Booking, and Expense Tracking.</p>
+<div class="auth-bg" aria-hidden="true">
+  <div class="auth-mesh"></div>
+  <div class="auth-grid"></div>
+</div>
 
-  <?php if ($error !== ''): ?>
-    <div class="alert alert-error" role="alert"><?php echo portal_e($error); ?></div>
-  <?php endif; ?>
-
-  <form method="POST">
-    <input type="hidden" name="csrf_token" value="<?php echo portal_e(portal_csrf_token()); ?>">
-    <div class="form-group">
-      <label for="username">Username</label>
-      <input type="text" id="username" name="username" required autocomplete="username">
+<div class="auth-wrap">
+  <div class="auth-glass-card">
+    <div class="auth-brand">
+      <div class="auth-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <h1>Club Management Portal</h1>
+      <p class="auth-subtitle">Single sign-on for events, budgets, calendar, sponsors, attendance, resources, expenses, reports &amp; panels.</p>
     </div>
-    <div class="form-group">
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" required autocomplete="current-password">
-    </div>
-    <button type="submit" class="btn btn-primary btn-full">Sign In to Portal</button>
-  </form>
 
-  <div class="demo-box">
-    <strong>Demo Accounts (auto-seeded if <code>Person</code> is empty):</strong><br>
-    &bull; Robotics Club Member: <code>robotics_member</code> / <code>club123</code><br>
-    &bull; Cultural Club Member: <code>cultural_member</code> / <code>club123</code><br>
-    &bull; OCA Staff: <code>oca_admin</code> / <code>oca123</code>
+    <?php if ($error !== ''): ?>
+      <div class="alert alert-error" role="alert"><?php echo portal_e($error); ?></div>
+    <?php endif; ?>
+
+    <form method="POST" id="portalLoginForm">
+      <input type="hidden" name="csrf_token" value="<?php echo portal_e(portal_csrf_token()); ?>">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="e.g. robotics_member" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Sign In to Portal &rarr;</button>
+    </form>
+
+    <div class="auth-demo-panel">
+      <div class="auth-demo-title">Demo Accounts &middot; Click to fill</div>
+      <div class="demo-chip-list">
+        <button type="button" class="demo-chip-btn" data-user="robotics_member" data-pass="club123">
+          <span><strong>Robotics Club</strong> Member</span>
+          <code>robotics_member</code>
+        </button>
+        <button type="button" class="demo-chip-btn" data-user="cultural_member" data-pass="club123">
+          <span><strong>Cultural Club</strong> Member</span>
+          <code>cultural_member</code>
+        </button>
+        <button type="button" class="demo-chip-btn" data-user="oca_admin" data-pass="oca123">
+          <span><strong>OCA Staff</strong> Admin</span>
+          <code>oca_admin</code>
+        </button>
+      </div>
+    </div>
+
+    <div class="auth-alt-link">
+      Prefer email or Google sign-in? <a href="UI/login.php">Use modern SSO login &rarr;</a>
+    </div>
   </div>
 </div>
+
+<script>
+  document.querySelectorAll('.demo-chip-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var u = document.getElementById('username');
+      var p = document.getElementById('password');
+      if (u && p) {
+        u.value = btn.getAttribute('data-user') || '';
+        p.value = btn.getAttribute('data-pass') || '';
+        u.focus();
+      }
+    });
+  });
+</script>
 <?php
 portal_render_footer();

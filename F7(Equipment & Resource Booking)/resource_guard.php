@@ -241,6 +241,9 @@ function res_render_header(string $pageTitle, string $activeNav = ''): void
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?php echo res_e($pageTitle); ?> - Equipment &amp; Resource Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -248,7 +251,8 @@ function res_render_header(string $pageTitle, string $activeNav = ''): void
     <header class="topbar">
       <div class="topbar-inner">
         <div class="nav-links">
-          <span class="brand">Club Portal &middot; Resource Booking</span>
+          <a href="../index.php" class="brand"><span class="brand-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Resource Booking</span></a>
+          <a href="../index.php" class="nav-home-link">&larr; Portal Home</a>
           <?php if (!$isOca): ?>
             <a href="available_resources.php" class="<?php echo $activeNav === 'resources' ? 'active' : ''; ?>">Available Resources</a>
             <a href="request_resource.php" class="<?php echo $activeNav === 'request' ? 'active' : ''; ?>">Request Resource</a>

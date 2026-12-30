@@ -191,20 +191,23 @@ function budget_render_nav(string $active = ''): void
     $isOca = ($user['role'] === 'OCA_STAFF' || $user['role'] === 'OCA');
     $roleLabel = $isOca ? 'OCA Staff' : ($user['club_name'] !== '' ? $user['club_name'] : 'Club #' . (int) $user['club_id']);
     ?>
-    <nav style="background:#0f172a;color:#fff;padding:12px 18px;border-radius:6px;margin:16px auto;max-width:1100px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-family:system-ui,sans-serif;box-sizing:border-box;">
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <strong style="margin-right:8px;">Budget Requests (F2)</strong>
-        <?php if (!$isOca): ?>
-          <a href="approved.php" style="color:#fff;text-decoration:none;padding:6px 10px;border-radius:4px;<?php echo $active === 'approved' ? 'background:rgba(255,255,255,0.2);font-weight:700;' : ''; ?>">Approved Events</a>
-          <a href="club_request.php" style="color:#fff;text-decoration:none;padding:6px 10px;border-radius:4px;<?php echo $active === 'club_request' ? 'background:rgba(255,255,255,0.2);font-weight:700;' : ''; ?>">My Club Requests</a>
-        <?php else: ?>
-          <a href="budget_review.php" style="color:#fff;text-decoration:none;padding:6px 10px;border-radius:4px;<?php echo $active === 'review' ? 'background:rgba(255,255,255,0.2);font-weight:700;' : ''; ?>">OCA Budget Review</a>
-        <?php endif; ?>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="nav-links">
+          <a href="../index.php" class="brand"><span class="brand-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Budget Requests</span></a>
+          <a href="../index.php" class="nav-home-link">&larr; Portal Home</a>
+          <?php if (!$isOca): ?>
+            <a href="approved.php" class="<?php echo $active === 'approved' ? 'active' : ''; ?>">Approved Events</a>
+            <a href="club_request.php" class="<?php echo $active === 'club_request' ? 'active' : ''; ?>">My Club Requests</a>
+          <?php else: ?>
+            <a href="budget_review.php" class="<?php echo $active === 'review' ? 'active' : ''; ?>">OCA Budget Review</a>
+          <?php endif; ?>
+        </div>
+        <div class="user-bar">
+          <span class="user-pill"><?php echo htmlspecialchars($user['full_name']); ?> (<?php echo htmlspecialchars($roleLabel); ?>)</span>
+          <a href="logout.php" class="btn-logout">Logout</a>
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:12px;font-size:14px;flex-wrap:wrap;">
-        <span><?php echo htmlspecialchars($user['full_name']); ?> (<?php echo htmlspecialchars($roleLabel); ?>)</span>
-        <a href="logout.php" style="background:#fff;color:#0f172a;padding:5px 10px;border-radius:4px;text-decoration:none;font-weight:600;">Logout</a>
-      </div>
-    </nav>
+    </header>
     <?php
 }

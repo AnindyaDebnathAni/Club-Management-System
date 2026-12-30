@@ -10,17 +10,16 @@ $initialBudgetId = isset($_GET['budget_id']) ? (int) $_GET['budget_id'] : 0;
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Club Budget Requests</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/portal.css">
   <style>
-    .wrap { max-width: 1000px; margin: 24px auto; font-family: system-ui, sans-serif; }
-    .notice { padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 16px; background: #f8fafc; }
-    .notice.error { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; vertical-align: top; }
-    .card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px; margin-top: 20px; background: #ffffff; }
-    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .meta-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; }
-    .btn { display: inline-block; padding: 6px 12px; border: 1px solid #334155; border-radius: 4px; text-decoration: none; color: #0f172a; background: #f1f5f9; cursor: pointer; }
-    .alert-changes { border-left: 4px solid #d97706; background: #fffbeb; padding: 10px 12px; margin: 12px 0; }
+    .wrap { max-width: 1200px; margin: 26px auto; padding: 0 24px 48px; }
+    .notice { padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 16px; background: #fff; font-size: 0.9rem; }
+    .notice.error { border-color: #fecdd3; background: #fff1f2; color: #9f1239; }
+    .wrap section > table { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+    .alert-changes { border-left: 4px solid #d97706; background: #fffbeb; border: 1px solid #fde68a; border-left-width: 4px; border-radius: 10px; padding: 12px 15px; margin: 12px 0; color: #92400e; }
   </style>
 </head>
 <body>

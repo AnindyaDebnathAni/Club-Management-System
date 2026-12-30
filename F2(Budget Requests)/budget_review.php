@@ -11,21 +11,17 @@ $initialBudgetId = isset($_GET['budget_id']) ? (int) $_GET['budget_id'] : 0;
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OCA Budget Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/portal.css">
   <style>
-    .wrap { max-width: 1100px; margin: 24px auto; font-family: system-ui, sans-serif; }
-    .notice { padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 16px; background: #f8fafc; }
-    .notice.error { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
-    .notice.ok { border-color: #16a34a; background: #f0fdf4; color: #166534; }
-    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; vertical-align: top; }
-    .card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 16px; margin-top: 20px; background: #ffffff; }
-    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .meta-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; }
-    .btn { padding: 6px 12px; border: 1px solid #334155; border-radius: 4px; background: #f1f5f9; color: #0f172a; cursor: pointer; }
-    .btn.primary { background: #0f172a; color: #ffffff; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 7px 9px; }
+    .wrap { max-width: 1240px; margin: 26px auto; padding: 0 24px 48px; }
+    .notice { padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 16px; background: #fff; font-size: 0.9rem; }
+    .notice.error { border-color: #fecdd3; background: #fff1f2; color: #9f1239; }
+    .notice.ok { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+    .toolbar select { max-width: 340px; }
+    .btn.primary { background: linear-gradient(180deg, #5b54f0 0%, #4f46e5 100%); border-color: #4338ca; color: #fff; }
   </style>
 </head>
 <body>

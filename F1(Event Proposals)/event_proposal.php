@@ -126,28 +126,14 @@ if ($isOca) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Event Proposals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/portal.css">
     <style>
-        body { font-family: Arial, sans-serif; background: #f2f4f8; margin: 0; padding: 20px; }
-        .container { max-width: 1100px; margin: 0 auto; }
-        .card { background: #fff; padding: 22px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 24px; }
-        h2 { color: #243b64; margin-top: 0; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-        label { display: block; font-weight: bold; margin-bottom: 5px; color: #334155; font-size: 14px; }
-        input, textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box; font-family: inherit; }
-        input[readonly] { background: #f1f5f9; color: #475569; }
-        textarea { resize: vertical; min-height: 90px; }
-        button { margin-top: 16px; background: #243b64; color: #fff; border: none; padding: 11px 22px; border-radius: 5px; font-size: 15px; cursor: pointer; }
-        button:hover { background: #1a2c4b; }
-        .alert { padding: 12px 15px; border-radius: 6px; margin-bottom: 16px; }
-        .alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-        .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { border: 1px solid #e2e8f0; padding: 10px; text-align: left; font-size: 14px; vertical-align: top; }
-        th { background: #243b64; color: #fff; }
-        .badge { display: inline-block; padding: 4px 9px; border-radius: 4px; font-weight: bold; font-size: 12px; }
-        .badge-Pending { background: #fff0c2; color: #854d0e; }
-        .badge-Approved { background: #d7f5df; color: #166534; }
-        .badge-Rejected { background: #ffdada; color: #991b1b; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 14px; }
+        form button[type="submit"] { margin-top: 16px; background: linear-gradient(180deg, #5b54f0 0%, #4f46e5 100%); color: #fff; border: 1px solid #4338ca; padding: 10px 20px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+        form button[type="submit"]:hover { background: #4338ca; }
     </style>
 </head>
 <body>

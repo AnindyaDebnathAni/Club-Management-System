@@ -20,7 +20,9 @@
         const val = key === 'actual_spent' ? `Tk. ${data.stats[key]}` : String(data.stats[key]);
         el.textContent = val;
         if (key === 'overspent_budgets') {
-          el.style.color = Number(data.stats[key]) > 0 ? '#dc2626' : '#0f172a';
+          el.style.color = Number(data.stats[key]) > 0 ? '#e11d48' : '#0f172a';
+          const box = el.closest('.stat-box');
+          if (box) box.classList.toggle('stat-box-alert', Number(data.stats[key]) > 0);
         }
       });
       if (syncEl && data.synced_at) {

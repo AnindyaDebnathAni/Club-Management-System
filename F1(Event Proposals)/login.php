@@ -56,17 +56,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Event Proposals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/portal.css">
     <style>
-        body { font-family: Arial, sans-serif; background: #f2f4f8; margin: 0; padding: 30px 15px; }
-        .card { max-width: 440px; margin: 30px auto; background: #fff; padding: 26px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-        h2 { margin-top: 0; color: #243b64; text-align: center; }
-        label { display: block; font-weight: bold; margin: 12px 0 6px; color: #333; }
-        input { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #cbd5e1; border-radius: 5px; }
-        button { width: 100%; margin-top: 18px; padding: 11px; background: #243b64; color: #fff; border: none; border-radius: 5px; font-size: 15px; cursor: pointer; }
-        button:hover { background: #1a2c4b; }
-        .err { background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 5px; margin-bottom: 14px; }
-        .demo { margin-top: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; font-size: 13px; color: #334155; }
-        .demo code { background: #e2e8f0; padding: 2px 5px; border-radius: 3px; }
+        body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+        .card { width: 100%; max-width: 440px; margin: 0 auto; }
+        .card h2 { text-align: center; margin-bottom: 16px; }
+        .card form button { width: 100%; margin-top: 14px; padding: 10px; background: #4f46e5; color: #fff; border: none; border-radius: 8px; font-size: 0.92rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .card form button:hover { background: #4338ca; }
+        .err { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 0.88rem; }
+        .demo { margin-top: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; font-size: 0.84rem; color: #334155; line-height: 1.6; }
     </style>
 </head>
 <body>

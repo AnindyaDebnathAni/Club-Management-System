@@ -95,23 +95,19 @@ $stmt->close();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OCA Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/portal.css">
     <style>
-        body { font-family: Arial, sans-serif; background: #f2f4f8; margin: 0; padding: 20px; }
-        .container { max-width: 900px; margin: 0 auto; }
-        h2 { text-align: center; color: #243b64; }
-        .filters { display: flex; justify-content: center; gap: 10px; margin: 16px 0; flex-wrap: wrap; }
-        .filters a { padding: 8px 15px; border-radius: 5px; text-decoration: none; background: #fff; color: #243b64; border: 1px solid #cbd5e1; font-weight: bold; font-size: 14px; }
-        .filters a.active { background: #243b64; color: #fff; border-color: #243b64; }
-        .proposal { background: white; padding: 20px; margin: 18px auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-        textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cbd5e1; border-radius: 5px; font-family: inherit; }
-        button { padding: 10px 18px; border: none; color: white; cursor: pointer; border-radius: 5px; margin: 5px 8px 0 0; font-size: 14px; }
-        .approve { background: #16a34a; }
-        .reject { background: #dc2626; }
-        .status { font-weight: bold; }
-        .clash-warning { background: #fee2e2; color: #991b1b; padding: 8px 12px; border-radius: 5px; font-weight: bold; margin-bottom: 10px; display: inline-block; }
-        .alert { padding: 12px 15px; border-radius: 6px; margin-bottom: 16px; text-align: center; }
-        .alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-        .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+        .proposal { background: #fff; border: 1px solid #e2e8f0; padding: 22px; margin: 16px 0; border-radius: 14px; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+        .proposal button { padding: 8px 16px; border: 1px solid transparent; color: #fff; cursor: pointer; border-radius: 8px; margin: 10px 8px 0 0; font-size: 0.85rem; font-weight: 600; font-family: inherit; }
+        .approve { background: #059669; border-color: #047857; }
+        .approve:hover { background: #047857; }
+        .reject { background: #e11d48; border-color: #be123c; }
+        .reject:hover { background: #be123c; }
+        .status { font-weight: 700; }
+        .clash-warning { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; margin-bottom: 10px; display: inline-block; }
     </style>
 </head>
 <body>
