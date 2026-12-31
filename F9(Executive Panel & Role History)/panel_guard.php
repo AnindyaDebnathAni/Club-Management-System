@@ -112,7 +112,7 @@ function pan_require_club_member(): array
         );
     }
     if ($user['club_id'] === null || $user['club_id'] <= 0) {
-        pan_render_error_page(403, '403 - No Club Assigned', 'Your account is not linked to any club.', 'logout.php', 'Switch Account');
+        pan_render_error_page(403, '403 - No Club Assigned', 'Your account is not linked to any club.', '../logout.php', 'Switch Account');
     }
     return $user;
 }
@@ -186,7 +186,7 @@ function pan_render_header(string $pageTitle, string $activeNav = ''): void
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="../assets/portal.css">
 </head>
 <body>
   <?php if ($user !== null): ?>
@@ -208,7 +208,7 @@ function pan_render_header(string $pageTitle, string $activeNav = ''): void
             <?php echo pan_e($user['full_name']); ?>
             (<?php echo $isOca ? 'OCA Staff' : pan_e($user['club_name'] !== '' ? $user['club_name'] : 'Club #' . $user['club_id']); ?>)
           </span>
-          <a href="logout.php" class="btn-logout">Logout</a>
+          <a href="../logout.php" class="btn-logout">Logout</a>
         </div>
       </div>
     </header>

@@ -205,7 +205,7 @@ function budget_render_nav(string $active = ''): void
         </div>
         <div class="user-bar">
           <span class="user-pill"><?php echo htmlspecialchars($user['full_name']); ?> (<?php echo htmlspecialchars($roleLabel); ?>)</span>
-          <a href="logout.php" class="btn-logout">Logout</a>
+          <a href="../logout.php" class="btn-logout">Logout</a>
         </div>
       </div>
     </header>
